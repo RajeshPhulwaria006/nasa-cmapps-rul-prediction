@@ -39,14 +39,18 @@ The dataset contains four subsets: FD001, FD002, FD003, and FD004, with differen
 
 ```text
 nasa-cmapss-rul-prediction/
-├── data/               # Dataset files (not committed)
-├── notebooks/          # EDA and experiments
-├── src/                # Data processing and model code
-├── models/             # Saved model artifacts
-├── reports/            # Metrics and visualizations
-├── trajectory.md       # Project roadmap and checkpoints
-├── requirements.txt
-└── README.md
+├── docs
+│   └── trajectory.md
+├── models/...
+├── notebooks/...
+├── src
+│   ├── data/...
+│   └── nasa_cmapps_rul_prediction/...
+├── tests
+├── .gitignore
+├── LICENSE
+├── README.md
+└── pyproject.toml
 ```
 
 ## Evaluation
