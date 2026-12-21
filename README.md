@@ -39,14 +39,18 @@ The dataset contains four subsets: FD001, FD002, FD003, and FD004, with differen
 
 ```text
 nasa-cmapss-rul-prediction/
-├── data/               # Dataset files (not committed)
-├── notebooks/          # EDA and experiments
-├── src/                # Data processing and model code
-├── models/             # Saved model artifacts
-├── reports/            # Metrics and visualizations
-├── trajectory.md       # Project roadmap and checkpoints
-├── requirements.txt
-└── README.md
+├── docs
+│   └── trajectory.md
+├── models/...
+├── notebooks/...
+├── src
+│   ├── data/...
+│   └── nasa_cmapps_rul_prediction/...
+├── tests
+├── .gitignore
+├── LICENSE
+├── README.md
+└── pyproject.toml
 ```
 
 ## Evaluation
@@ -65,5 +69,24 @@ C-MAPSS is a simulated benchmark. Strong benchmark performance does not guarante
 - [NASA C-MAPSS Dataset](https://data.nasa.gov/)
 
 ---
+
+# Data Audit — integration notes
+
+The script reads the current repository's `src/data/` layout, including `src/data/CMAPSSData.zip`, and writes `docs/data_audit.md`. It uses only the Python standard library.
+
+Run from the repository root after copying the files:
+
+```bash
+uv run python -m nasa_cmapps_rul_prediction.data_audit
+```
+
+Or use the configured console script:
+
+```bash
+uv run nasa-cmapps-rul-prediction
+```
+
+A non-zero exit code means at least one check failed or a required file could not be found. The Markdown report is still written so the failure can be inspected. This package was syntax-checked only in this workspace; the dataset audit has not been run against your repository's data.
+
 
 **Status:** In development. Initial experiments begin with FD001 before expanding to the remaining subsets.
