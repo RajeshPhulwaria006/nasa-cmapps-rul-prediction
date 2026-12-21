@@ -1,0 +1,69 @@
+# NASA C-MAPSS: Remaining Useful Life Prediction
+
+Predict the **Remaining Useful Life (RUL)** of turbofan engines using NASA's C-MAPSS simulated sensor data and machine learning.
+
+## Overview
+
+Engine degradation can be monitored through sensor measurements over multiple operating cycles. This project aims to estimate how many cycles an engine can operate before reaching its end-of-life condition.
+
+**Goal:** Build a reproducible ML pipeline for predictive maintenance, starting with the FD001 dataset.
+
+## Dataset
+
+- **Source:** NASA C-MAPSS turbofan engine degradation benchmark
+- **Training data:** Sensor measurements with run-to-failure trajectories
+- **Test data:** Partial engine trajectories
+- **Features:** 3 operational settings and 21 sensor measurements
+- **Target:** Remaining Useful Life (number of cycles)
+
+The dataset contains four subsets: FD001, FD002, FD003, and FD004, with different operating conditions and fault modes.
+
+## Methodology
+
+1. **Data exploration:** Inspect engine trajectories, sensor distributions, and degradation patterns.
+2. **Target engineering:** Calculate RUL labels from each engine's operating cycles.
+3. **Baseline modeling:** Establish a simple baseline and train regression models.
+4. **Feature experiments:** Evaluate RUL capping, sensor selection, and rolling-window features.
+5. **Evaluation:** Measure MAE and RMSE using engine-level validation splits.
+6. **Deployment:** Extend the selected model into an API and an interactive dashboard.
+
+## Tech Stack
+
+- Python, NumPy, Pandas
+- Matplotlib, Seaborn
+- Scikit-learn
+- PyTorch (planned for sequence modeling)
+- FastAPI and Streamlit (planned for deployment)
+
+## Project Structure
+
+```text
+nasa-cmapss-rul-prediction/
+├── data/               # Dataset files (not committed)
+├── notebooks/          # EDA and experiments
+├── src/                # Data processing and model code
+├── models/             # Saved model artifacts
+├── reports/            # Metrics and visualizations
+├── trajectory.md       # Project roadmap and checkpoints
+├── requirements.txt
+└── README.md
+```
+
+## Evaluation
+
+- **MAE:** Average absolute prediction error in cycles.
+- **RMSE:** Penalizes larger prediction errors more heavily.
+- **Validation strategy:** Split by engine to reduce data leakage between training and validation.
+
+## Limitations
+
+C-MAPSS is a simulated benchmark. Strong benchmark performance does not guarantee reliable predictions on real-world engines.
+
+## References
+
+- [NASA Prognostics Center of Excellence](https://www.nasa.gov/intelligent-systems-division/)
+- [NASA C-MAPSS Dataset](https://data.nasa.gov/)
+
+---
+
+**Status:** In development. Initial experiments begin with FD001 before expanding to the remaining subsets.
