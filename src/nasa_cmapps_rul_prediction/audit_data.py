@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "src" / "data"
+DATA_DIR = ROOT / "src" / "data" / "raw"
 DEFAULT_REPORT = ROOT / "docs" / "data_audit.md"
 EXPECTED = {
     "train_rows": 20631, "test_rows": 13096, "train_engines": 100,
