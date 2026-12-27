@@ -158,9 +158,7 @@ The prediction diagnostics show that the model captures the general relationship
 
 Prediction error is defined as:
 
-\[
-e=\widehat{RUL}-RUL
-\]
+**Prediction Error (e) = Predicted RUL − Actual RUL**
 
 - Positive error indicates RUL overestimation.
 - Negative error indicates RUL underestimation.
